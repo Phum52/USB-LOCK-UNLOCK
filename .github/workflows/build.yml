@@ -19,7 +19,7 @@ jobs:
           cache: true
       - name: Create Android platform
         run: |
-          flutter create --platforms=android --org com.flashlock --project-name flashlock .
+          flutter create --no-pub --platforms=android --org com.flashlock --project-name flashlock .
           rm -rf test
       - name: Configure Android
         run: |
