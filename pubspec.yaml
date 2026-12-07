@@ -1,3 +1,11 @@
+name: flashlock
+description: Encrypt files on your flash drive with a glass-style UI.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '^3.14.0'
+
 dependencies:
   flutter:
     sdk: flutter
@@ -8,3 +16,6 @@ dependencies:
   flutter_secure_storage: ^9.2.2
   path_provider: ^2.1.4
   open_filex: ^4.5.0
+
+flutter:
+  uses-material-design: true
