@@ -23,6 +23,9 @@ jobs:
           rm -rf test
       - name: Configure Android
         run: |
+          sed -i 's/minSdk = .*/minSdk = 24/' android/app/build.gradle.kts
+          sed -i 's/compileSdk = .*/compileSdk = 36/' android/app/build.gradle.kts
+          sed -i 's/targetSdk = .*/targetSdk = 36/' android/app/build.gradle.kts
           sed -i 's/flutter.minSdkVersion/24/g' android/app/build.gradle*
           sed -i 's/flutter.compileSdkVersion/36/g' android/app/build.gradle*
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
@@ -30,14 +33,13 @@ jobs:
           mkdir -p android/app/src/main/kotlin/com/flashlock/flashlock
           cp native/MainActivity.kt android/app/src/main/kotlin/com/flashlock/flashlock/MainActivity.kt
 
-          # บังคับ compileSdk 36 ให้ทุก plugin (แก้ปัญหา file_picker ชนกับ flutter_plugin_android_lifecycle)
           if [ -f android/build.gradle.kts ]; then
             cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
-              afterEvaluate {
-                  extensions.findByType<com.android.build.gradle.BaseExtension>()?.apply {
-                      compileSdkVersion(36)
+              plugins.withId("com.android.library") {
+                  configure<com.android.build.gradle.LibraryExtension> {
+                      compileSdk = 36
                   }
               }
           }
